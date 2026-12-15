@@ -331,6 +331,25 @@ blockquote {
   color: var(--text-soft);
 }
 
+.timeline-points {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.1rem;
+}
+
+.timeline-points li {
+  margin-bottom: 0.25rem;
+  color: var(--text);
+}
+
+.timeline-points li::marker {
+  color: var(--accent);
+}
+
+.research-links {
+  margin: var(--space-4) 0 0;
+  font-size: 0.95rem;
+}
+
 .timeline {
   margin: 0;
   padding: 0 0 0 1.25rem;

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yuzhang Zhu | Software Engineer & Researcher</title>
+    <title>Yuzhang Zhu | Agent Engineer — LLM Agent Reliability & AI Security</title>
     <meta
       name="description"
-      content="Academic homepage of Yuzhang Zhu, Software Engineer at Huawei HKRC focusing on agentic AI, compiler infrastructure, and program analysis."
+      content="Yuzhang Zhu — Agent Engineer at Huawei HKRC. Builds verifier-backed benchmarks and evaluation infrastructure for LLM agents: reliability (PushBench), AI security (SAST on 50+ HarmonyOS components), and LLVM IR pipelines running in CI across 100+ projects."
     />
     <link rel="icon" type="image/svg+xml" href="./images/favicon.svg" />
     <script>(function(){var t=localStorage.getItem('theme')||((window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light');document.documentElement.setAttribute('data-theme',t)})()</script>
@@ -45,16 +45,17 @@
       <section class="hero section" aria-labelledby="hero-name">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="kicker">Academic Homepage</p>
+            <p class="kicker">Yuzhang Zhu · Hong Kong</p>
             <h1 id="hero-name">Yuzhang Zhu</h1>
-            <p class="hero-title">Software Engineer &amp; Researcher</p>
+            <p class="hero-title">Agent Engineer · LLM Agent Reliability &amp; AI Security</p>
             <p class="hero-tagline">
-              Building compiler infrastructure, program analysis systems, and studying reliability in long-horizon AI agents through verifiable progress and quantitative goals.
+              Building verifier-backed benchmarks and evaluation infrastructure for LLM agents: measuring when agents falsely report task completion (PushBench), security-scanning 50+ HarmonyOS system components, and shipping LLVM IR pipelines that run in CI across 5+ product lines and 100+ projects.
             </p>
             <ul class="quick-links" aria-label="Profile links">
               <li><a href="https://github.com/P1GGYiii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/yuzhang-zhu-006a53292/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a href="mailto:zhuyuzhang6@outlook.com">zhuyuzhang6@outlook.com</a></li>
+              <li><a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+              <li><a href="mailto:yzhudn@connect.ust.hk">yzhudn@connect.ust.hk</a></li>
             </ul>
           </div>
           <figure class="hero-photo-wrap">
@@ -67,7 +68,7 @@
         <div class="container">
           <h2 id="about-title">About</h2>
           <p>
-            I am a Software Engineer at Huawei Hong Kong Research Center (HKRC), where I work on program analysis systems, compiler infrastructure, and LLVM-based tooling. My research interests span agentic AI and LLM agent reliability, compiler and LLVM IR engineering, static/program analysis, software engineering, and programming languages. Previously, I was a Research Assistant at HKUST under Prof. Charles Zhang, contributing to static analysis tool development including CheckerPQL.
+            I am a Software Engineer at Huawei Hong Kong Research Center (HKRC), working at the intersection of agentic AI and program analysis. I build evaluation infrastructure for LLM agents: <strong>PushBench</strong>, a co-first-author benchmark on when long-horizon agents falsely report task completion, and the <strong>SAST benchmark</strong> behind full-scan security analysis of 50+ HarmonyOS system components (100+ confirmed findings at 70%+ precision). Earlier, I built the <strong>LLVM IR capture and translation pipelines</strong> now running in CI across 5+ product lines and 100+ projects. Before Huawei, I was a Research Assistant at HKUST under Prof. Charles Zhang, contributing to static analysis tooling including CheckerPQL.
           </p>
         </div>
       </section>
@@ -79,9 +80,10 @@
             <h3>Research Interests</h3>
             <div class="tags">
               <span class="tag">Agentic AI &amp; LLM Reliability</span>
+              <span class="tag">AI Assurance &amp; Agent Evaluation</span>
+              <span class="tag">AI for Security</span>
               <span class="tag">Compiler Infrastructure &amp; LLVM</span>
               <span class="tag">Static &amp; Dynamic Program Analysis</span>
-              <span class="tag">Software Engineering</span>
               <span class="tag">Programming Language Design</span>
             </div>
           </div>
@@ -89,7 +91,10 @@
             <h3>Technical Stack</h3>
             <div class="tags">
               <span class="tag">LLM Agent Evaluation</span>
-              <span class="tag">Bug Finding &amp; Defect Detection</span>
+              <span class="tag">LangGraph / Letta</span>
+              <span class="tag">MCP</span>
+              <span class="tag">Agent Harness &amp; Eval Design</span>
+              <span class="tag">SAST &amp; Bug Finding</span>
               <span class="tag">LLVM / Clang</span>
               <span class="tag">IR Design &amp; Transformation</span>
               <span class="tag">Build System Instrumentation</span>
@@ -109,13 +114,13 @@
             <p class="badge">Current Research</p>
             <h2 id="research-title">Push Your Agent: Measuring and Enforcing Quantitative Goal Persistence in Long-Horizon LLM Agents</h2>
             <p>
-              PushBench studies whether long-horizon language agents persist until externally verified completion. The benchmark uses repository-artifact collection with verifier-backed work units and measures repeated work, duplicate submissions, false completion, and progress drift.
+              PushBench studies whether long-horizon language agents persist until externally verified completion. The 60-task benchmark uses repository-artifact collection with verifier-backed work units and measures repeated work, duplicate submissions, false completion, and progress drift, across 3 LLM policies, memory-agent baselines (Letta, LangGraph), and frontier coding agents.
             </p>
             <div class="research-grid">
               <article class="mini-card">
                 <h3>Key Results</h3>
                 <p>
-                  A state-tracking controller reaches 69-78% success; a backlog-tracking controller reaches 25-50% in settings where standard controllers complete no tasks. Frontier agents including Claude Code and Codex CLI solve many 50-artifact tasks but drop at 100 artifacts.
+                  A state-tracking controller lifts gpt-5.4 success to 69–78% across backends (standard controllers: 17–31%) while eliminating duplicate submissions; a backlog-tracking controller reaches 25–50% in settings where standard and completion-gated controllers complete no tasks. Frontier agents including Claude Code and Codex CLI solve many 50-artifact tasks but drop to 3/9 at 100 artifacts.
                 </p>
               </article>
               <article class="mini-card">
@@ -125,6 +130,7 @@
                 </blockquote>
               </article>
             </div>
+            <p class="research-links"><a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">Paper: arXiv:2605.23574</a></p>
           </div>
         </div>
       </section>
@@ -132,9 +138,9 @@
       <section class="section" id="publications" aria-labelledby="publications-title">
         <div class="container">
           <h2 id="publications-title">Publications</h2>
-          <div class="publication-year">2025</div>
+          <div class="publication-year">2026</div>
           <ul class="publication-list">
-            <li><strong>Push Your Agent: Measuring and Enforcing Quantitative Goal Persistence in Long-Horizon LLM Agents.</strong><br>Yuandao Cai*, <u>Yuzhang Zhu</u>*, Liyou Gao*, Wensheng Tang*, Shengchao Qin. <span>Preprint, 2025.</span></li>
+            <li><strong>Push Your Agent: Measuring and Enforcing Quantitative Goal Persistence in Long-Horizon LLM Agents.</strong><br>Yuandao Cai*, <u>Yuzhang Zhu</u>*, Liyou Gao*, Wensheng Tang*, Shengchao Qin. <span>Preprint, 2026. <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a></span></li>
           </ul>
         </div>
       </section>
@@ -147,20 +153,26 @@
               <article class="timeline-card">
                 <h3>Software Engineer</h3>
                 <p class="timeline-meta">Huawei Hong Kong Research Center (HKRC) | Nov 2023 - Present</p>
-                <p>Program Analysis, Compiler Infrastructure, and LLVM-based tooling. Key projects include automated capture of compilation processes for LLVM IR generation and LLVM IR translation/transformation systems.</p>
+                <ul class="timeline-points">
+                  <li><strong>LLM agent reliability research:</strong> co-led PushBench (co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a>), a 60-task benchmark for when AI agents falsely report task completion; a state-tracking controller lifts gpt-5.4 success to 69–78% (standard controllers: 17–31%) and cuts duplicate submissions from 66% to 0.</li>
+                  <li><strong>AI for security:</strong> built SAST benchmarking infrastructure for LLM-agent vulnerability detection with pre-/post-patch ground truth (OSS-Fuzz/Arvo, GitHub Security Advisories, CyberGym); applied to full scans of 50+ HarmonyOS system components — 100+ confirmed valid findings at 70%+ precision.</li>
+                  <li><strong>LLVM IR capture:</strong> automated system intercepting real-world compilation to generate LLVM IR on any build system without source modification (>90% complete-capture rate, near 100% for Clang); rolled out across 5+ product lines and 100+ projects as a recurring CI stage.</li>
+                  <li><strong>LLVM IR translation:</strong> translates IR from Clang 10–15 down to Clang 3.6 for cross-platform program analysis, with >95% conversion success across the same 100+ projects.</li>
+                </ul>
               </article>
             </li>
             <li>
               <article class="timeline-card">
                 <h3>Research Assistant</h3>
                 <p class="timeline-meta">HKUST | May 2023 - Oct 2023</p>
-                <p>Advisor: Prof. Charles Zhang. Static analysis tool development including CheckerPQL.</p>
+                <p>Advisor: Prof. Charles Zhang. Contributed to CheckerPQL, a DSL for specifying static-analysis checkers (5+ checkers covering null-pointer dereference, memory leaks, and taint source–sink patterns); improved the PP-Test automated testing pipeline for static analyzers.</p>
               </article>
             </li>
             <li>
               <article class="timeline-card">
                 <h3>C++ Software Engineer Intern</h3>
                 <p class="timeline-meta">Hundsun Technologies | June 2021 - Aug 2021</p>
+                <p>Market-data disclosure and delay-investigation tooling (MFC/H5SDK) for mktdt00/01/02 market files.</p>
               </article>
             </li>
           </ol>
@@ -181,7 +193,7 @@
               <h3>Chongqing University</h3>
               <p>Bachelor of Engineering in Computer Science</p>
               <p class="meta">Sep 2018 - June 2022</p>
-              <p class="meta">CGPA: 3.62/4.0</p>
+              <p class="meta">CGPA: 3.62/4.0 (87.5/100)</p>
             </article>
           </div>
         </div>
@@ -193,19 +205,23 @@
           <div class="card-grid">
             <article class="info-card">
               <h3>PushBench</h3>
-              <p>Benchmark for Quantitative Goal Persistence in LLM agents.</p>
+              <p>60-task verifier-backed benchmark for when LLM agents falsely report task completion; evaluated across 3 LLM policies, Letta/LangGraph memory baselines, and Claude Code / Codex CLI. Co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a> (2026).</p>
+            </article>
+            <article class="info-card">
+              <h3>LLM-Agent SAST Benchmark</h3>
+              <p>Benchmarking infrastructure for LLM-agent vulnerability detection with pre-/post-patch ground truth (OSS-Fuzz/Arvo, GitHub Security Advisories, CyberGym). Deployed on full scans of 50+ HarmonyOS system components: 100+ confirmed findings at 70%+ precision.</p>
             </article>
             <article class="info-card">
               <h3>Automated LLVM IR Capture</h3>
-              <p>Automatic interception of compilation processes to generate LLVM IR for downstream analysis.</p>
+              <p>Intercepts real-world compilation to generate LLVM IR on any build system without source modification. &gt;90% complete-capture rate (near 100% for Clang); running in CI across 5+ product lines and 100+ projects.</p>
             </article>
             <article class="info-card">
               <h3>LLVM IR Translation</h3>
-              <p>LLVM IR transformation and translation system for cross-platform program analysis.</p>
+              <p>Translates LLVM IR from Clang 10–15 down to Clang 3.6 for cross-platform program analysis; &gt;95% conversion success across 100+ projects.</p>
             </article>
             <article class="info-card">
               <h3>CheckerPQL</h3>
-              <p>A domain-specific language (DSL) for specifying static analysis checkers.</p>
+              <p>A domain-specific language (DSL) for specifying static analysis checkers (Clearblue Checker); 5+ checkers covering null-pointer dereference, memory leaks, and taint source–sink patterns.</p>
             </article>
             <article class="info-card">
               <h3>5-Stage Pipelined 32-bit MIPS CPU</h3>
@@ -227,7 +243,8 @@
         <ul class="footer-links" aria-label="Footer social links">
           <li><a href="https://github.com/P1GGYiii" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/yuzhang-zhu-006a53292/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href="mailto:zhuyuzhang6@outlook.com">zhuyuzhang6@outlook.com</a></li>
+          <li><a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv</a></li>
+          <li><a href="mailto:yzhudn@connect.ust.hk">yzhudn@connect.ust.hk</a></li>
         </ul>
       </div>
     </footer>
