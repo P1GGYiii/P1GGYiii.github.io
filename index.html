@@ -68,7 +68,7 @@
         <div class="container">
           <h2 id="about-title">About</h2>
           <p>
-            I am a Software Engineer at Huawei Hong Kong Research Center (HKRC), working at the intersection of agentic AI and program analysis. I build evaluation infrastructure for LLM agents: <strong>PushBench</strong>, a co-first-author benchmark on when long-horizon agents falsely report task completion, and the <strong>SAST benchmark</strong> behind full-scan security analysis of 50+ HarmonyOS system components (100+ confirmed findings at 70%+ precision). Earlier, I built the <strong>LLVM IR capture and translation pipelines</strong> now running in CI across 5+ product lines and 100+ projects. Before Huawei, I was a Research Assistant at HKUST under Prof. Charles Zhang, contributing to static analysis tooling including CheckerPQL.
+            I am a Software Engineer at Huawei Hong Kong Research Center (HKRC), working at the intersection of agentic AI and program analysis. I build evaluation infrastructure for LLM agents: <strong>PushBench</strong>, a co-first-author benchmark on when long-horizon agents falsely report task completion, and an <strong>LLM-based SAST scanner</strong> (multi-agent rule generation, taint analysis, triple-judge verification) with the evaluation harness that proved its precision, deployed to full scans of 50+ HarmonyOS system components (100+ confirmed findings at 70%+ precision). Earlier, I built the <strong>LLVM IR capture and translation pipelines</strong> now running in CI across 5+ product lines and 100+ projects. Before Huawei, I was a Research Assistant at HKUST under Prof. Charles Zhang, contributing to static analysis tooling including CheckerPQL.
           </p>
         </div>
       </section>
@@ -154,10 +154,10 @@
                 <h3>Software Engineer</h3>
                 <p class="timeline-meta">Huawei Hong Kong Research Center (HKRC) | Nov 2023 - Present</p>
                 <ul class="timeline-points">
-                  <li><strong>LLM agent reliability research:</strong> co-led PushBench (co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a>), a 60-task benchmark for when AI agents falsely report task completion; a state-tracking controller lifts gpt-5.4 success to 69–78% (standard controllers: 17–31%) and cuts duplicate submissions from 66% to 0.</li>
-                  <li><strong>AI for security:</strong> built SAST benchmarking infrastructure for LLM-agent vulnerability detection with pre-/post-patch ground truth (OSS-Fuzz/Arvo, GitHub Security Advisories, CyberGym); applied to full scans of 50+ HarmonyOS system components — 100+ confirmed valid findings at 70%+ precision.</li>
-                  <li><strong>LLVM IR capture:</strong> automated system intercepting real-world compilation to generate LLVM IR on any build system without source modification (>90% complete-capture rate, near 100% for Clang); rolled out across 5+ product lines and 100+ projects as a recurring CI stage.</li>
-                  <li><strong>LLVM IR translation:</strong> translates IR from Clang 10–15 down to Clang 3.6 for cross-platform program analysis, with >95% conversion success across the same 100+ projects.</li>
+                  <li><strong>LLM agent reliability — PushBench</strong> (co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a>): designed the architecture of a 60-task benchmark for when agents falsely report task completion, and built the framework with an intern I mentored. State-tracking controllers lift gpt-5.4 success to 69–78% (standard controllers: 17–31%) and cut duplicate submissions from 66% to 0.</li>
+                  <li><strong>LLM SAST scanner:</strong> multi-agent pipeline (Semgrep rule generation, deep taint analysis, triple-judge verification; 35+ vulnerability classes) with a pre-/post-patch ground-truth harness. Deployed to full scans of 50+ HarmonyOS components: 100+ confirmed findings at 70%+ precision.</li>
+                  <li><strong>LLVM IR capture at scale:</strong> intercepts real-world compilation on any build system with no source modification; &gt;90% complete-capture (near 100% for Clang). In CI across 5+ product lines and 100+ projects.</li>
+                  <li><strong>LLVM IR translation:</strong> Clang 10–15 down to Clang 3.6 for cross-platform program analysis; &gt;95% conversion across the same 100+ projects.</li>
                 </ul>
               </article>
             </li>
@@ -208,8 +208,8 @@
               <p>60-task verifier-backed benchmark for when LLM agents falsely report task completion; evaluated across 3 LLM policies, Letta/LangGraph memory baselines, and Claude Code / Codex CLI. Co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a> (2026).</p>
             </article>
             <article class="info-card">
-              <h3>LLM-Agent SAST Benchmark</h3>
-              <p>Benchmarking infrastructure for LLM-agent vulnerability detection with pre-/post-patch ground truth (OSS-Fuzz/Arvo, GitHub Security Advisories, CyberGym). Deployed on full scans of 50+ HarmonyOS system components: 100+ confirmed findings at 70%+ precision.</p>
+              <h3>LLM SAST Scanner</h3>
+              <p>Multi-agent static analysis: Semgrep rule generation, LLM deep taint analysis (sink- and source-centric), and triple-judge verification before any finding is reported; 35+ vulnerability classes, 11 languages. Precision proven on pre-/post-patch ground truth (CyberGym/Arvo, GitHub Security Advisories), then deployed to full scans of 50+ HarmonyOS system components: 100+ confirmed findings at 70%+ precision.</p>
             </article>
             <article class="info-card">
               <h3>Automated LLVM IR Capture</h3>
