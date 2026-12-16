@@ -155,8 +155,8 @@
                 <h3>Software Engineer</h3>
                 <p class="timeline-meta">Huawei Hong Kong Research Center (HKRC) | Nov 2023 - Present</p>
                 <ul class="timeline-points">
-                  <li><strong>LLM agent reliability — PushBench</strong> (co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a>): designed the architecture of a 60-task benchmark for when agents falsely report task completion and built the framework. State-tracking controllers lift gpt-5.4 success to 69–78% (standard-controller baselines: 17–31%) and cut duplicate submissions from 66% to 0.</li>
-                  <li><strong>AI security — LLM SAST scanner:</strong> multi-agent pipeline (Semgrep rule generation, deep taint analysis, triple-judge verification; 35+ vulnerability classes) with a pre-/post-patch ground-truth harness. Deployed to full scans of 50+ HarmonyOS components: 100+ confirmed findings at 70%+ precision.</li>
+                  <li><strong>LLM agent reliability — PushBench</strong> (co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a>): designed the architecture of a 60-task <strong>benchmark</strong> for when agents falsely report task completion and built the framework. <strong>State-tracking controllers</strong> lift gpt-5.4 success to 69–78% (standard-controller <strong>baselines</strong>: 17–31%) and cut duplicate submissions from 66% to 0.</li>
+                  <li><strong>AI security — LLM SAST scanner:</strong> <strong>multi-agent</strong> pipeline (Semgrep rule generation, deep taint analysis, triple-judge <strong>verification</strong>; 35+ vulnerability classes) with a pre-/post-patch ground-truth harness. Deployed to full scans of 50+ HarmonyOS components: 100+ confirmed findings at 70%+ precision.</li>
                   <li><strong>LLVM IR capture at scale:</strong> intercepts real-world compilation on any build system with no source modification; &gt;90% complete-capture (near 100% for Clang). In CI across 5+ product lines and 100+ projects.</li>
                   <li><strong>LLVM IR translation:</strong> Clang 10–15 down to Clang 3.6 for cross-platform program analysis; &gt;95% conversion across the same 100+ projects.</li>
                 </ul>
@@ -206,11 +206,11 @@
           <div class="card-grid">
             <article class="info-card">
               <h3>PushBench</h3>
-              <p>60-task verifier-backed benchmark for when LLM agents falsely report task completion; evaluated across 3 LLM policies, Letta/LangGraph memory baselines, and Claude Code / Codex CLI. Co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a> (2026).</p>
+              <p>60-task verifier-backed <strong>benchmark</strong> for when LLM agents falsely report task completion; evaluated across 3 LLM policies, Letta/LangGraph memory baselines, and Claude Code / Codex CLI. Co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a> (2026).</p>
             </article>
             <article class="info-card">
               <h3>LLM SAST Scanner</h3>
-              <p>Multi-agent static analysis: Semgrep rule generation, LLM deep taint analysis (sink- and source-centric), and triple-judge verification before any finding is reported; 35+ vulnerability classes, 11 languages. Precision proven on pre-/post-patch ground truth (CyberGym/Arvo, GitHub Security Advisories), then deployed to full scans of 50+ HarmonyOS system components: 100+ confirmed findings at 70%+ precision.</p>
+              <p><strong>Multi-agent</strong> static analysis: Semgrep rule generation, LLM deep taint analysis (sink- and source-centric), and triple-judge <strong>verification</strong> before any finding is reported; 35+ vulnerability classes, 11 languages. Precision proven on pre-/post-patch ground truth (CyberGym/Arvo, GitHub Security Advisories), then deployed to full scans of 50+ HarmonyOS system components: 100+ confirmed findings at 70%+ precision.</p>
             </article>
             <article class="info-card">
               <h3>Automated LLVM IR Capture</h3>
