@@ -28,12 +28,11 @@
         </button>
         <nav class="site-nav" id="siteNav" aria-label="Main navigation">
           <a href="#about">About</a>
-          <a href="#skills">Interests</a>
+          <a href="#skills">Expertise</a>
           <a href="#research">Research</a>
           <a href="#publications">Publications</a>
           <a href="#experience">Experience</a>
           <a href="#education">Education</a>
-          <a href="#projects">Projects</a>
         </nav>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme">
           <span class="theme-toggle__label">Theme</span>
@@ -49,7 +48,7 @@
             <h1 id="hero-name">Yuzhang Zhu</h1>
             <p class="hero-title">Agent Engineer · LLM Agent Reliability &amp; AI Security</p>
             <p class="hero-tagline">
-              Building verifier-backed benchmarks and evaluation infrastructure for LLM agents: measuring when agents falsely report task completion (PushBench), security-scanning 50+ HarmonyOS system components, and shipping LLVM IR pipelines that run in CI across 5+ product lines and 100+ projects.
+              I build the evaluation and control layer that decides whether an LLM agent's "done" can be trusted — benchmarks, controllers, and security scanners that ship.
             </p>
             <ul class="quick-links" aria-label="Profile links">
               <li><a href="./Yuzhang_Zhu_CV.pdf" target="_blank">CV (PDF)</a></li>
@@ -69,41 +68,33 @@
         <div class="container">
           <h2 id="about-title">About</h2>
           <p>
-            I am a Software Engineer at Huawei Hong Kong Research Center (HKRC), working at the intersection of agentic AI and program analysis. I build evaluation infrastructure for LLM agents: <strong>PushBench</strong>, a co-first-author benchmark on when long-horizon agents falsely report task completion, and an <strong>LLM-based SAST scanner</strong> (multi-agent rule generation, taint analysis, triple-judge verification) with the evaluation harness that proved its precision, deployed to full scans of 50+ HarmonyOS system components (100+ confirmed findings at 70%+ precision). Earlier, I built the <strong>LLVM IR capture and translation pipelines</strong> now running in CI across 5+ product lines and 100+ projects. Before Huawei, I was a Research Assistant at HKUST under Prof. Charles Zhang, contributing to static analysis tooling including CheckerPQL.
+            Software engineer at Huawei Hong Kong Research Center, 3+ years of research engineering in a production security team, the past year on <strong>LLM agent evaluation</strong>. Co-first author of <strong>PushBench</strong> (arXiv 2026): state-tracking controllers reach <strong>69–78% success</strong> (baselines 17–31%), duplicates <strong>66% → 0</strong>. Built and deployed an <strong>LLM security scanner</strong> — <strong>100+ confirmed findings</strong> at <strong>70%+ precision</strong> across 50+ HarmonyOS components — on a 558-case ground-truth harness, and the <strong>LLVM IR capture and translation pipelines</strong> running in CI across <strong>5+ product lines</strong> and <strong>100+ projects</strong>.
           </p>
         </div>
       </section>
 
       <section class="section" id="skills" aria-labelledby="skills-title">
         <div class="container">
-          <h2 id="skills-title">Research Interests &amp; Expertise</h2>
+          <h2 id="skills-title">Expertise</h2>
           <div class="skill-group">
-            <h3>Research Interests</h3>
+            <h3>Focus</h3>
             <div class="tags">
-              <span class="tag">Agentic AI &amp; LLM Reliability</span>
-              <span class="tag">AI Assurance &amp; Agent Evaluation</span>
+              <span class="tag">LLM Agent Evaluation</span>
+              <span class="tag">AI Assurance / Trustworthy AI</span>
+              <span class="tag">Agentic AI Reliability</span>
               <span class="tag">AI for Security</span>
-              <span class="tag">Compiler Infrastructure &amp; LLVM</span>
-              <span class="tag">Static &amp; Dynamic Program Analysis</span>
-              <span class="tag">Programming Language Design</span>
             </div>
           </div>
           <div class="skill-group">
-            <h3>Technical Stack</h3>
+            <h3>Stack</h3>
             <div class="tags">
-              <span class="tag">LLM Agent Evaluation</span>
-              <span class="tag">LangGraph / Letta</span>
-              <span class="tag">MCP</span>
-              <span class="tag">Agent Harness &amp; Eval Design</span>
-              <span class="tag">SAST &amp; Bug Finding</span>
-              <span class="tag">LLVM / Clang</span>
-              <span class="tag">IR Design &amp; Transformation</span>
-              <span class="tag">Build System Instrumentation</span>
-              <span class="tag">CheckerPQL (DSL for Static Analysis)</span>
+              <span class="tag">Python</span>
               <span class="tag">C / C++</span>
               <span class="tag">Go</span>
-              <span class="tag">Python</span>
-              <span class="tag">Java</span>
+              <span class="tag">LangGraph / Letta</span>
+              <span class="tag">MCP</span>
+              <span class="tag">Static Analysis / SAST</span>
+              <span class="tag">LLVM / Clang</span>
             </div>
           </div>
         </div>
@@ -115,19 +106,19 @@
             <p class="badge">Current Research</p>
             <h2 id="research-title">Push Your Agent: Measuring and Enforcing Quantitative Goal Persistence in Long-Horizon LLM Agents</h2>
             <p>
-              PushBench studies whether long-horizon language agents persist until externally verified completion. The 60-task benchmark uses repository-artifact collection with verifier-backed work units and measures repeated work, duplicate submissions, false completion, and progress drift, across 3 LLM policies, memory-agent baselines (Letta, LangGraph), and frontier coding agents.
+              PushBench tests whether long-horizon agents keep working until an external verifier confirms N valid units — not until they say "done". 60 verifier-backed tasks, three GPT models, two agent frameworks, memory baselines, and frontier coding agents as black boxes.
             </p>
             <div class="research-grid">
               <article class="mini-card">
                 <h3>Key Results</h3>
                 <p>
-                  A state-tracking controller lifts gpt-5.4 success to 69–78% across backends (standard-controller baselines: 17–31%) while eliminating duplicate submissions; a backlog-tracking controller reaches 25–50% in settings where standard and completion-gated controllers complete no tasks. Frontier agents including Claude Code and Codex CLI solve many 50-artifact tasks but drop to 3/9 at 100 artifacts.
+                  State-tracking controller: <strong>69–78%</strong> success on gpt-5.4 vs <strong>17–31%</strong> for standard controllers, duplicates <strong>66% → 0</strong>. Backlog-tracking controller: <strong>25–50%</strong> where standard and gated controllers finish none. Frontier agents (Claude Code, Codex CLI): <strong>7/9</strong> at 50 artifacts, <strong>3/9</strong> at 100.
                 </p>
               </article>
               <article class="mini-card">
                 <h3>Core Insight</h3>
                 <blockquote>
-                  Quantitative goals stress a different reliability requirement from local task competence: agents must maintain verified progress and stop only when the requested work is complete.
+                  Quantitative goals stress a different reliability requirement from local task competence: agents must maintain <strong>verified progress</strong> and stop only when the work is complete.
                 </blockquote>
               </article>
             </div>
@@ -155,10 +146,11 @@
                 <h3>Software Engineer</h3>
                 <p class="timeline-meta">Huawei Hong Kong Research Center (HKRC) | Nov 2023 - Present</p>
                 <ul class="timeline-points">
-                  <li><strong>LLM agent reliability — PushBench</strong> (co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a>): designed the architecture of a 60-task <strong>benchmark</strong> for when agents falsely report task completion and built the framework. <strong>State-tracking controllers</strong> lift gpt-5.4 success to 69–78% (standard-controller <strong>baselines</strong>: 17–31%) and cut duplicate submissions from 66% to 0.</li>
-                  <li><strong>AI security — LLM SAST scanner:</strong> <strong>multi-agent</strong> pipeline (Semgrep rule generation, deep taint analysis, triple-judge <strong>verification</strong>; 35+ vulnerability classes) with a pre-/post-patch ground-truth harness. Deployed to full scans of 50+ HarmonyOS components: 100+ confirmed findings at 70%+ precision.</li>
-                  <li><strong>LLVM IR capture at scale:</strong> intercepts real-world compilation on any build system with no source modification; &gt;90% complete-capture (near 100% for Clang). In CI across 5+ product lines and 100+ projects.</li>
-                  <li><strong>LLVM IR translation:</strong> Clang 10–15 down to Clang 3.6 for cross-platform program analysis; &gt;95% conversion across the same 100+ projects.</li>
+                  <li><strong>LLM agent reliability — PushBench</strong> (co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a>): long-horizon agents falsely report task completion. Designed and built a 60-task <strong>benchmark</strong> with external verification, plus a <strong>state-tracking controller</strong> that reaches <strong>69–78%</strong> success on GPT-5.4 (standard-controller <strong>baselines</strong>: 17–31%) and makes submissions idempotent — duplicates <strong>66% → 0</strong>.</li>
+                  <li><strong>AI security — LLM SAST scanner</strong> (built and deployed): <strong>100+ confirmed findings</strong> at <strong>70%+ precision</strong> across 50+ HarmonyOS components, precision measured on a labelled harness before deployment. <strong>Multi-agent</strong> pipeline: Semgrep rule generation, deep taint analysis, triple-judge <strong>verification</strong>; 35+ vulnerability classes, 11 languages.</li>
+                  <li><strong>Evaluation harness — one ground-truth benchmark, two systems:</strong> co-designed the <strong>558-case</strong> CyberGym/Arvo <strong>benchmark</strong> (crash-site ground truth); measured the recall of Huawei&rsquo;s path-sensitive static analysis on C/C++ and ArkTS (null-deref / leak / UAF / taint) and scored the LLM SAST scanner on the same harness.</li>
+                  <li><strong>Program-analysis infrastructure at production scale — LLVM IR capture</strong> (sole developer): intercepts real-world compilation on any build system with no source modification; <strong>&gt;90%</strong> complete-capture. Feeds Huawei&rsquo;s static analysis for C/C++ and ArkTS; in CI across <strong>5+ product lines</strong> and <strong>100+ projects</strong>.</li>
+                  <li><strong>LLVM IR translation:</strong> Clang 10–15 down to Clang 3.6 for cross-platform program analysis; <strong>&gt;95%</strong> conversion.</li>
                 </ul>
               </article>
             </li>
@@ -172,7 +164,7 @@
             <li>
               <article class="timeline-card">
                 <h3>C++ Software Engineer Intern</h3>
-                <p class="timeline-meta">Hundsun Technologies | June 2021 - Aug 2021</p>
+                <p class="timeline-meta">Hundsun Technologies (financial software) | June 2021 - Aug 2021</p>
                 <p>Market-data disclosure and delay-investigation tooling (MFC/H5SDK) for mktdt00/01/02 market files.</p>
               </article>
             </li>
@@ -195,42 +187,6 @@
               <p>Bachelor of Engineering in Computer Science</p>
               <p class="meta">Sep 2018 - June 2022</p>
               <p class="meta">CGPA: 3.62/4.0 (87.5/100)</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="container">
-          <h2 id="projects-title">Projects</h2>
-          <div class="card-grid">
-            <article class="info-card">
-              <h3>PushBench</h3>
-              <p>60-task verifier-backed <strong>benchmark</strong> for when LLM agents falsely report task completion; evaluated across 3 LLM policies, Letta/LangGraph memory baselines, and Claude Code / Codex CLI. Co-first author, <a href="https://arxiv.org/abs/2605.23574" target="_blank" rel="noopener noreferrer">arXiv:2605.23574</a> (2026).</p>
-            </article>
-            <article class="info-card">
-              <h3>LLM SAST Scanner</h3>
-              <p><strong>Multi-agent</strong> static analysis: Semgrep rule generation, LLM deep taint analysis (sink- and source-centric), and triple-judge <strong>verification</strong> before any finding is reported; 35+ vulnerability classes, 11 languages. Precision proven on pre-/post-patch ground truth (CyberGym/Arvo, GitHub Security Advisories), then deployed to full scans of 50+ HarmonyOS system components: 100+ confirmed findings at 70%+ precision.</p>
-            </article>
-            <article class="info-card">
-              <h3>Automated LLVM IR Capture</h3>
-              <p>Intercepts real-world compilation to generate LLVM IR on any build system without source modification. &gt;90% complete-capture rate (near 100% for Clang); running in CI across 5+ product lines and 100+ projects.</p>
-            </article>
-            <article class="info-card">
-              <h3>LLVM IR Translation</h3>
-              <p>Translates LLVM IR from Clang 10–15 down to Clang 3.6 for cross-platform program analysis; &gt;95% conversion success across 100+ projects.</p>
-            </article>
-            <article class="info-card">
-              <h3>CheckerPQL</h3>
-              <p>A domain-specific language (DSL) for specifying static analysis checkers (Clearblue Checker); 5+ checkers covering null-pointer dereference, memory leaks, and taint source–sink patterns.</p>
-            </article>
-            <article class="info-card">
-              <h3>5-Stage Pipelined 32-bit MIPS CPU</h3>
-              <p>Verilog HDL implementation with 57 instructions including interrupt processing.</p>
-            </article>
-            <article class="info-card">
-              <h3>WM-Redup</h3>
-              <p>Chunk-level lossy image reduplication system.</p>
             </article>
           </div>
         </div>
